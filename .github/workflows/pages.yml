@@ -1,4 +1,4 @@
-﻿# Builds web/ and publishes it to GitHub Pages: https://cercit.github.io/ownly.food/
+﻿# Builds web/ and publishes it to GitHub Pages: https://samsm.vercel.app/ownly.food/
 # Vercel (https://ownly-together.vercel.app) deploys the same code separately.
 name: Deploy to GitHub Pages
 on:
