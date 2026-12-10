@@ -50,7 +50,7 @@ export function ExploreScreen() {
         {shown.map((r, idx) => (
           <li key={r.id} className="bg-white border border-[#F0D7E2] rounded-3xl overflow-hidden shadow-[0_6px_18px_rgba(17,29,53,0.06)] flex flex-col">
             <div className="aspect-[16/10] bg-[#FFE3ED]">
-              {r.image_url && <img src={imgSrc(r.image_url, 640)} srcSet={imgSrcSet(r.image_url, [400, 640, 960])} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt={r.name} width={640} height={400} loading={idx < 3 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : 'auto'} className="w-full h-full object-cover" />}
+              {r.image_url && <img src={imgSrc(r.image_url, 640)} srcSet={imgSrcSet(r.image_url, [400, 480, 640, 800, 960])} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt={r.name} width={640} height={400} loading={idx < 3 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : 'auto'} className="w-full h-full object-cover" />}
             </div>
             <div className="p-4 flex-1 flex flex-col">
               <div className="flex items-start justify-between gap-2">

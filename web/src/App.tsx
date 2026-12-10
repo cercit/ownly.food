@@ -1,20 +1,21 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { Spinner } from './ui/kit.tsx';
 import { AuthProvider } from './lib/auth.tsx';
 import { navigateHash, useRoute } from './lib/router.ts';
 import { Layout, RequireSignIn } from './components/Layout.tsx';
 import { ExploreScreen } from './screens/ExploreScreen.tsx';
-import { MenuScreen } from './screens/MenuScreen.tsx';
-import { SignInScreen } from './screens/SignInScreen.tsx';
-import { ProfileScreen } from './screens/ProfileScreen.tsx';
-import { StartGroupScreen } from './screens/StartGroupScreen.tsx';
-import { JoinScreen } from './screens/JoinScreen.tsx';
-import { CartScreen } from './screens/CartScreen.tsx';
-import { CheckoutScreen } from './screens/CheckoutScreen.tsx';
-import { ConfirmationScreen } from './screens/ConfirmationScreen.tsx';
-import { PayScreen } from './screens/PayScreen.tsx';
-import { TrackScreen } from './screens/TrackScreen.tsx';
-import { OrdersScreen } from './screens/OrdersScreen.tsx';
-import { ActivityScreen } from './screens/ActivityScreen.tsx';
+const MenuScreen = lazy(() => import('./screens/MenuScreen.tsx').then(m => ({ default: m.MenuScreen })));
+const SignInScreen = lazy(() => import('./screens/SignInScreen.tsx').then(m => ({ default: m.SignInScreen })));
+const ProfileScreen = lazy(() => import('./screens/ProfileScreen.tsx').then(m => ({ default: m.ProfileScreen })));
+const StartGroupScreen = lazy(() => import('./screens/StartGroupScreen.tsx').then(m => ({ default: m.StartGroupScreen })));
+const JoinScreen = lazy(() => import('./screens/JoinScreen.tsx').then(m => ({ default: m.JoinScreen })));
+const CartScreen = lazy(() => import('./screens/CartScreen.tsx').then(m => ({ default: m.CartScreen })));
+const CheckoutScreen = lazy(() => import('./screens/CheckoutScreen.tsx').then(m => ({ default: m.CheckoutScreen })));
+const ConfirmationScreen = lazy(() => import('./screens/ConfirmationScreen.tsx').then(m => ({ default: m.ConfirmationScreen })));
+const PayScreen = lazy(() => import('./screens/PayScreen.tsx').then(m => ({ default: m.PayScreen })));
+const TrackScreen = lazy(() => import('./screens/TrackScreen.tsx').then(m => ({ default: m.TrackScreen })));
+const OrdersScreen = lazy(() => import('./screens/OrdersScreen.tsx').then(m => ({ default: m.OrdersScreen })));
+const ActivityScreen = lazy(() => import('./screens/ActivityScreen.tsx').then(m => ({ default: m.ActivityScreen })));
 
 function Screen() {
   const route = useRoute();
@@ -34,7 +35,7 @@ function Screen() {
     case 'orders': body = <RequireSignIn why="Sign in to see your orders."><OrdersScreen /></RequireSignIn>; break;
     default: body = <ExploreScreen />;
   }
-  return <Layout route={route}>{body}</Layout>;
+  return <Layout route={route}><Suspense fallback={<Spinner />}>{body}</Suspense></Layout>;
 }
 
 export default function App() {
