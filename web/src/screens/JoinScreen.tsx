@@ -7,6 +7,7 @@ import { checkRoomCode } from '../lib/room.ts';
 import { hrefFor, navigate, navigateHash, screenForStatus } from '../lib/router.ts';
 import type { Group, GroupPreview } from '../lib/types.ts';
 import { Badge, Button, Card, ErrorNote, Field, Spinner, inputCls } from '../ui/kit.tsx';
+import { imgSrc, imgSrcSet } from '../lib/img.ts';
 
 export function JoinScreen({ code: initial }: { code?: string }) {
   const { user, loading: authLoading } = useAuth();
@@ -68,7 +69,7 @@ export function JoinScreen({ code: initial }: { code?: string }) {
 
       {preview && (
         <Card className="!p-0 overflow-hidden">
-          <div className="aspect-[16/7] bg-[#FFE3ED]">{preview.image_url && <img src={preview.image_url} alt="" className="w-full h-full object-cover" />}</div>
+          <div className="aspect-[16/7] bg-[#FFE3ED]">{preview.image_url && <img src={imgSrc(preview.image_url, 960)} srcSet={imgSrcSet(preview.image_url, [640, 960])} sizes="100vw" alt="" className="w-full h-full object-cover" />}</div>
           <div className="p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-2 mb-2"><Badge tone="pink">Room {preview.share_code}</Badge>{full && <Badge tone="failed">Full</Badge>}{closed && !full && <Badge tone="pending">Closed</Badge>}</div>
             <h2 className="text-2xl font-extrabold">{preview.restaurant}</h2>

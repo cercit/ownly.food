@@ -4,6 +4,7 @@ import { listRestaurants } from '../api/ownly-api.ts';
 import { CHENNAI_AREAS } from '../lib/config.ts';
 import { hrefFor } from '../lib/router.ts';
 import { Badge, Empty, ErrorNote, Spinner, useLoad } from '../ui/kit.tsx';
+import { imgSrc, imgSrcSet } from '../lib/img.ts';
 
 const hhmm = (t: string | null) => (t ? t.slice(0, 5) : '');
 
@@ -46,10 +47,10 @@ export function ExploreScreen() {
       {error && <ErrorNote message={error} onRetry={reload} />}
       {!loading && !error && shown.length === 0 && <Empty title="No restaurants match" hint="Try another area or cuisine." />}
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map(r => (
+        {shown.map((r, idx) => (
           <li key={r.id} className="bg-white border border-[#F0D7E2] rounded-3xl overflow-hidden shadow-[0_6px_18px_rgba(17,29,53,0.06)] flex flex-col">
             <div className="aspect-[16/10] bg-[#FFE3ED]">
-              {r.image_url && <img src={r.image_url} alt={r.name} loading="lazy" className="w-full h-full object-cover" />}
+              {r.image_url && <img src={imgSrc(r.image_url, 640)} srcSet={imgSrcSet(r.image_url, [400, 640, 960])} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt={r.name} width={640} height={400} loading={idx < 3 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : 'auto'} className="w-full h-full object-cover" />}
             </div>
             <div className="p-4 flex-1 flex flex-col">
               <div className="flex items-start justify-between gap-2">

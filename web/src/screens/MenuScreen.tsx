@@ -4,6 +4,7 @@ import { getMenu, listRestaurants } from '../api/ownly-api.ts';
 import { rupees } from '../lib/format.ts';
 import { hrefFor } from '../lib/router.ts';
 import { Badge, Card, Empty, ErrorNote, Spinner, VegDot, useLoad } from '../ui/kit.tsx';
+import { imgSrc, imgSrcSet } from '../lib/img.ts';
 
 export function MenuScreen({ rid }: { rid: string }) {
   const rest = useLoad(() => listRestaurants('Chennai'), []);
@@ -25,7 +26,7 @@ export function MenuScreen({ rid }: { rid: string }) {
       <a href={hrefFor({ name: 'explore' })} className="inline-flex items-center gap-1 text-sm font-bold text-[#C40054] mb-4"><ArrowLeft className="size-4" aria-hidden />All restaurants</a>
       <Card className="!p-0 overflow-hidden mb-6">
         <div className="sm:flex">
-          <div className="sm:w-72 aspect-[16/9] sm:aspect-auto bg-[#FFE3ED]">{restaurant.image_url && <img src={restaurant.image_url} alt={restaurant.name} className="w-full h-full object-cover" />}</div>
+          <div className="sm:w-72 aspect-[16/9] sm:aspect-auto bg-[#FFE3ED]">{restaurant.image_url && <img src={imgSrc(restaurant.image_url, 640)} srcSet={imgSrcSet(restaurant.image_url, [400, 640, 960])} sizes="(min-width: 640px) 288px, 100vw" fetchPriority="high" alt={restaurant.name} className="w-full h-full object-cover" />}</div>
           <div className="p-5 flex-1">
             <h1 className="text-2xl sm:text-3xl font-extrabold">{restaurant.name}</h1>
             <p className="text-[#576177] mt-1">{restaurant.cuisine} · {restaurant.area}</p>
@@ -41,7 +42,7 @@ export function MenuScreen({ rid }: { rid: string }) {
           <ul className="grid gap-3 md:grid-cols-2">
             {items.map(i => (
               <li key={i.id} className={`flex gap-3 bg-white border border-[#F0D7E2] rounded-2xl p-3 ${i.is_available ? '' : 'opacity-60'}`}>
-                <div className="size-20 rounded-xl overflow-hidden bg-[#FFE3ED] shrink-0">{i.image_url && <img src={i.image_url} alt="" loading="lazy" className="w-full h-full object-cover" />}</div>
+                <div className="size-20 rounded-xl overflow-hidden bg-[#FFE3ED] shrink-0">{i.image_url && <img src={imgSrc(i.image_url, 160)} alt="" loading="lazy" className="w-full h-full object-cover" />}</div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2"><VegDot veg={i.is_veg} /><h3 className="font-bold leading-snug">{i.name}</h3></div>
                   <p className="font-extrabold mt-1 tabular-nums">{rupees(i.price)}</p>

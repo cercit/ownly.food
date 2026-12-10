@@ -9,6 +9,7 @@ import { hrefFor, navigate } from '../lib/router.ts';
 import type { Group, MenuItem } from '../lib/types.ts';
 import { Avatar, Badge, Button, Card, Empty, ErrorNote, Field, Modal, Spinner, VegDot, inputCls, useLoad, useNow, useToast } from '../ui/kit.tsx';
 import { SharePanel, useGroup } from '../ui/group.tsx';
+import { imgSrc, imgSrcSet } from '../lib/img.ts';
 
 export function CartScreen({ gid }: { gid: string }) {
   const { group, member, preview, error, loading, refresh } = useGroup(gid);
@@ -155,7 +156,7 @@ function MenuPanel({ restaurantId, canAdd, onPick }: { restaurantId: string; can
           <ul className="space-y-2">
             {items.map(i => (
               <li key={i.id} className={`flex items-center gap-3 bg-white border border-[#F0D7E2] rounded-2xl p-3 ${i.is_available ? '' : 'opacity-60'}`}>
-                <div className="size-16 rounded-xl overflow-hidden bg-[#FFE3ED] shrink-0">{i.image_url && <img src={i.image_url} alt="" loading="lazy" className="w-full h-full object-cover" />}</div>
+                <div className="size-16 rounded-xl overflow-hidden bg-[#FFE3ED] shrink-0">{i.image_url && <img src={imgSrc(i.image_url, 160)} alt="" loading="lazy" className="w-full h-full object-cover" />}</div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2"><VegDot veg={i.is_veg} /><p className="font-bold leading-snug">{i.name}</p></div>
                   <p className="font-extrabold tabular-nums">{rupees(i.price)}</p>
