@@ -93,7 +93,16 @@ export const setDefaultAddress = async (id: string) => {
 };
 
 // ---------- restaurants and menus (work without login) ----------
-export const listRestaurants = (city: string | null = 'Chennai') => {
+// index.html starts the Chennai list request before the JS bundle loads (to show the first photo sooner).
+// Use that answer once if it is for the same server; any later call (or a failed early request) asks again.
+type EarlyList = { url: string; promise: Promise<Restaurant[]> };
+let early = (globalThis as { __ownlyRestaurants?: EarlyList }).__ownlyRestaurants;
+export const listRestaurants = (city: string | null = 'Chennai'): Promise<Restaurant[]> => {
+  if (early && city === 'Chennai' && early.url === SUPABASE_URL) {
+    const p = early.promise; early = undefined;
+    return p.catch(() => listRestaurants(city));
+  }
+  early = undefined;
   let q = supabase.from('restaurants').select('*').eq('active', true).order('name');
   if (city) q = q.eq('city', city);
   return run<Restaurant[]>(q as never);
