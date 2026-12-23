@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Compass, Hash, Receipt, UsersRound, UserRound } from 'lucide-react';
-import { ConceptStrip } from './ConceptStrip.tsx';
 import { needsDetails, useAuth } from '../lib/auth.tsx';
 import { SignInScreen } from '../screens/SignInScreen.tsx';
 import { hrefFor, type Route } from '../lib/router.ts';
@@ -19,7 +18,6 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
   const initial = (profile?.full_name || user?.email || '?').charAt(0).toUpperCase();
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF9FC] text-[#111D35]">
-      <ConceptStrip />
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#F0D7E2]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a href={hrefFor({ name: 'explore' })} className="flex items-center gap-3 no-underline">
@@ -42,7 +40,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             : <a href={hrefFor({ name: 'signin' })} className="px-4 py-2 rounded-full bg-[#C40054] text-white text-sm font-bold no-underline">Sign in</a>}
         </div>
       </header>
-      <main className="flex-1 w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-6 pb-28 lg:pb-10">{children}</main>
+      <main className="flex-1 w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-6 pb-10">{children}</main>
       <nav aria-label="Main" className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#F0D7E2] pb-[env(safe-area-inset-bottom)]">
         <div className="grid grid-cols-5 h-16">
           {NAV.map(n => {
