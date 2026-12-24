@@ -1,35 +1,192 @@
 @import "tailwindcss";
 
+/* The look: one material, depth from two shadows. Colours, shadows and sizes are the --s-* variables of
+   assets/soft.css (linked in index.html), so every rule here is written once and works in light and dark.
+   Below: Ownly's own colours, then the pieces the screens use. Tailwind is only for layout. */
+
 :root {
-  --brand-pink: #F50062;
-  --brand-pink-dark: #C40054;
-  --brand-pink-hover: #A80047;
-  --brand-pink-soft: #FFE3ED;
-  --brand-blush: #FFF1F6;
-  --page: #FFF9FC;
-  --navy: #111D35;
-  --text-secondary: #576177;
-  --border: #F0D7E2;
-  --positive: #16845A;
-  --warning: #A65D00;
+  --s-accent: #e0005c;       /* Ownly pink as a shape: dots, ticks, the ring */
+  --s-accent-ink: #b8004e;   /* the same pink as text */
+  --s-act: #c40054;          /* the main button of a screen */
+  --s-act-ink: #fff;
+  --s-ok: #125f43;
+  --s-warn: #7d5000;
+  --who-1: #b8004e; --who-2: #6a34c9; --who-3: #8f4700; --who-4: #1f4fae; --who-5: #125f43;  /* initials in the shared cart */
+}
+:root[data-theme=dark] {
+  --s-accent: #ff4d8d;
+  --s-accent-ink: #ff8ab3;
+  --s-act: #d1005a;
+  --s-ok: #7ccf9c;
+  --s-warn: #f0c05a;
+  --who-1: #ff8ab3; --who-2: #b79bff; --who-3: #ffb27a; --who-4: #8fb4ff; --who-5: #7ccf9c;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans', Arial, sans-serif;
+  --color-ink: var(--s-ink);
+  --color-body: var(--s-ink-2);
+  --color-quiet: var(--s-label);
+  --color-brand: var(--s-accent);
+  --color-brand-ink: var(--s-accent-ink);
+  --color-ok: var(--s-ok);
+  --color-warn: var(--s-warn);
+  --color-bad: var(--s-bad);
+  --color-page: var(--s-bg);
+  --text-xs: .875rem;   --text-xs--line-height: 1.45;
+  --text-sm: .9375rem;  --text-sm--line-height: 1.5;
+  --text-xl: 1.375rem;  --text-xl--line-height: 1.2;
+  --text-2xl: 1.625rem; --text-2xl--line-height: 1.12;
+  --text-3xl: 2.125rem; --text-3xl--line-height: 1.08;
+  --text-4xl: 2.625rem; --text-4xl--line-height: 1.06;
+  --text-5xl: 3.25rem;  --text-5xl--line-height: 1.06;
 }
 
 @layer base {
-  html, body {
-    margin: 0;
-    font-family: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    background-color: var(--page);
-    color: var(--navy);
-    -webkit-font-smoothing: antialiased;
-  }
-  h1, h2, h3, h4 {
-    font-family: 'Plus Jakarta Sans Variable', 'Inter Fallback', system-ui, sans-serif;
-    letter-spacing: -0.025em;
-  }
-  a { color: var(--brand-pink-dark); }
-  :focus-visible { outline: 3px solid var(--brand-pink); outline-offset: 3px; }
-  button, summary { -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; font-family: var(--font-sans); background: var(--s-bg); color: var(--s-ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+  h1 { letter-spacing: -.045em; }
+  a { color: var(--s-accent-ink); }
+  ::selection { background: var(--s-act); color: var(--s-act-ink); }
+  :focus-visible { outline: var(--s-focus); outline-offset: 3px; }
+  button, summary, a { -webkit-tap-highlight-color: transparent; }
 }
+
+@layer components {
+  /* Raised: things you can press or pick up */
+  .card { background: var(--s-bg); border-radius: var(--s-r-l); box-shadow: var(--s-up-3); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 6px 24px; border-radius: 999px;
+    background: var(--s-bg); color: var(--s-ink); box-shadow: var(--s-up-2), var(--s-edge); font-size: 1rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em;
+    text-align: center; text-decoration: none; cursor: pointer; transition: box-shadow .22s var(--s-ease), color .2s ease;
+  }
+  .btn:hover { color: var(--s-accent-ink); }
+  .btn:active { box-shadow: var(--s-in-2); }
+  .btn > svg { flex: none; }
+  .btn-main, .btn-main:hover {
+    background: var(--s-act); color: var(--s-act-ink); font-weight: 700;
+    box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .3), inset -2px -2px 5px rgb(0 0 0 / .18);
+  }
+  .btn-main:hover { filter: brightness(1.07); }
+  .btn-main:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .2); }
+  .btn-bad, .btn-bad:hover { color: var(--s-bad); }
+  .btn-flat { background: none; color: var(--s-accent-ink); box-shadow: none; }
+  .btn-flat:active { box-shadow: var(--s-in-1); }
+  .btn-small { min-height: 44px; padding: 6px 18px; font-size: .9375rem; box-shadow: var(--s-up-1), var(--s-edge); }
+  .btn-small:active { box-shadow: var(--s-in-1); }
+  .btn:disabled { cursor: not-allowed; box-shadow: var(--s-in-1); background: var(--s-bg); color: var(--s-label); filter: none; }
+  .disc {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--s-bg); color: var(--s-ink);
+    box-shadow: var(--s-up-1), var(--s-edge); cursor: pointer; transition: box-shadow .22s var(--s-ease), color .2s ease;
+  }
+  .disc:hover { color: var(--s-accent-ink); }
+  .disc:active, .disc:disabled { box-shadow: var(--s-in-1); }
+  .disc:disabled { color: var(--s-label); cursor: not-allowed; }
+  .disc-bad, .disc-bad:hover { color: var(--s-bad); }
+  .chip { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 5px 13px; border-radius: 999px; background: var(--s-bg); color: var(--s-ink-2); box-shadow: var(--s-up-1); font-size: .875rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; }
+  .chip > i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* A choice: raised, and it stays pressed once chosen */
+  .pick {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    background: var(--s-bg); color: var(--s-ink-2); box-shadow: var(--s-up-1); font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
+    text-align: left; cursor: pointer; transition: box-shadow .25s var(--s-ease), color .2s ease;
+  }
+  .pick:hover { color: var(--s-ink); }
+  .pick:is([aria-pressed=true], [aria-selected=true]) { color: var(--s-accent-ink); box-shadow: var(--s-in-1); }
+  .option { display: flex; gap: 14px; padding: 18px 20px; border-radius: var(--s-r-m); background: var(--s-bg); box-shadow: var(--s-up-2), var(--s-edge); cursor: pointer; transition: box-shadow .25s var(--s-ease); }
+  .option:has(:checked) { box-shadow: var(--s-in-2); }
+
+  /* Tabs: a pressed track, the chosen one raised */
+  .seg { display: flex; align-items: center; padding: 5px; border-radius: 999px; background: var(--s-bg); box-shadow: var(--s-in-1); }
+  .seg > * {
+    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: var(--s-label);
+    font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: color .25s ease, box-shadow .25s var(--s-ease), background-color .25s ease;
+  }
+  .seg > :hover { color: var(--s-ink); }
+  .seg > :is([aria-current], [aria-pressed=true], [aria-selected=true]) { background: var(--s-face); color: var(--s-ink); box-shadow: var(--s-knob); }
+
+  /* Pressed in: things that hold something */
+  .well { background: var(--s-bg); border-radius: var(--s-r-m); box-shadow: var(--s-in-2); }
+  .field { width: 100%; min-height: 52px; padding: 0 22px; border-radius: 999px; background-color: var(--s-bg); color: var(--s-ink); box-shadow: var(--s-in-2); font-size: 1rem; }
+  .field::placeholder { color: var(--s-label); opacity: 1; }
+  .field:read-only:not(select) { color: var(--s-ink-2); }
+  select.field {
+    appearance: none; padding-right: 46px; text-overflow: ellipsis; cursor: pointer; background-repeat: no-repeat; background-size: 6px 6px; background-position: right 25px center, right 20px center;
+    background-image: linear-gradient(45deg, transparent 50%, var(--s-label) 50%), linear-gradient(-45deg, transparent 50%, var(--s-label) 50%);
+  }
+  .field option { background: var(--s-face); color: var(--s-ink); }
+  .note { display: flex; gap: 12px; padding: 14px 20px; border-radius: var(--s-r-m); background: var(--s-bg); box-shadow: var(--s-in-1); color: var(--s-ink-2); font-size: .9375rem; line-height: 1.5; }
+  .note::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .5em; border-radius: 50%; background: var(--note, var(--s-warn)); }
+  .note-ok { --note: var(--s-ok); }
+  .note-bad { --note: var(--s-bad); }
+  .note:has(> svg)::before { content: none; }
+  .check { appearance: none; position: relative; flex: none; width: 26px; height: 26px; border-radius: 9px; background: var(--s-bg); box-shadow: var(--s-in-1); cursor: pointer; }
+  .check::before { content: ""; position: absolute; left: 9px; top: 4px; width: 8px; height: 14px; border: solid var(--s-accent); border-width: 0 3px 3px 0; border-radius: 1px; transform: rotate(42deg) scale(.4); opacity: 0; transition: opacity .2s ease, transform .25s var(--s-ease); }
+  .check:checked::before { opacity: 1; transform: rotate(42deg); }
+  .check[type=radio] { border-radius: 50%; }
+  .check[type=radio]::before { inset: 7px; width: auto; height: auto; border: 0; border-radius: 50%; background: var(--s-accent); transform: scale(.4); }
+  .check[type=radio]:checked::before { transform: none; }
+
+  /* A picture, map or code set into the surface: the edge throws a little shade on it */
+  .window { position: relative; overflow: hidden; border-radius: var(--s-r-m); background: var(--s-bg); box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi); isolation: isolate; }
+  .window::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 5px 5px 11px var(--s-window-lo), inset -3px -3px 8px var(--s-window-hi); pointer-events: none; }
+  .window-small { border-radius: 16px; }
+  .window-small::after { box-shadow: inset 2.5px 2.5px 6px var(--s-window-lo), inset -2px -2px 5px var(--s-window-hi); }
+  .qr { padding: 8px; border-radius: 18px; background: #fff; box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi); } /* dark on white in both themes, or phones cannot read it */
+
+  /* Rows divided by a line pressed into the surface */
+  .rows > * + *, .groove { background: var(--s-groove) top / 100% 2px no-repeat; }
+
+  /* Order stages: a pressed track with knobs on it */
+  .stages { position: relative; }
+  .stages::before { content: ""; position: absolute; left: 16px; top: 20px; bottom: 20px; width: 6px; border-radius: 6px; background: var(--s-bg); box-shadow: var(--s-in-1); }
+  .stage-knob { position: relative; display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--s-bg); color: var(--s-label); box-shadow: var(--s-up-1); font-size: .9375rem; font-weight: 700; }
+  [aria-current=step] > .stage-knob { color: var(--s-accent-ink); box-shadow: var(--s-up-1), inset 0 0 0 3px var(--s-accent); }
+
+  /* the same column as the site's own bar and contact card */
+  .wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }
+  @media (max-width: 1000px) { .wrap { width: calc(100% - 56px); } }
+  @media (max-width: 700px) { .wrap { width: calc(100% - 36px); } }
+
+  /* App bar on top, tab bar at the bottom on a phone. Both are the page itself; the fade hides what slides under */
+  .app-top { background: var(--s-bg); }
+  .app-top::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 18px; background: linear-gradient(var(--s-bg), transparent); pointer-events: none; }
+  .app-tabs { background: var(--s-bg); border-radius: 26px 26px 0 0; box-shadow: 0 -1px 1px var(--s-hi), 0 -8px 22px var(--s-lo); }
+  /* the site's chat button floats in the bottom right corner: the tabs leave that corner free, or it covers Profile */
+  .app-tabs > div { padding: 0 74px 0 6px; }
+  @media (min-width: 521px) { .app-tabs > div { padding-right: 252px; } }
+  .app-tabs a { color: var(--s-label); text-decoration: none; font-size: .8125rem; font-weight: 600; letter-spacing: -.01em; }
+  .app-tabs a > span { display: grid; place-items: center; width: 52px; height: 32px; border-radius: 999px; transition: box-shadow .25s var(--s-ease); }
+  .app-tabs a[aria-current] { color: var(--s-accent-ink); }
+  .app-tabs a[aria-current] > span { box-shadow: var(--s-in-1); }
+
+  /* The order dial in the first card */
+  .dial { position: relative; display: grid; place-items: center; flex: none; width: 210px; height: 210px; border-radius: 50%; box-shadow: var(--s-in-3); }
+  .dial > span { display: grid; place-items: center; width: 66%; height: 66%; border-radius: 50%; background: var(--s-bg); color: var(--s-accent-ink); box-shadow: var(--s-up-3); }
+  .dial > svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: var(--s-accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; } /* one full circle, drawn once */
+  @media (prefers-reduced-motion: no-preference) { .dial > svg > circle { animation: dial-ring 1.7s cubic-bezier(.6, 0, .3, 1) .25s both; } }
+  @keyframes dial-ring { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+  .sheet { background: var(--s-bg); box-shadow: 0 24px 70px rgb(0 0 0 / .38); }
+  .link { color: var(--s-accent-ink); text-decoration: underline; text-decoration-color: var(--s-off); text-underline-offset: 4px; }
+  .link:hover { text-decoration-color: currentColor; }
+
+  @media (prefers-contrast: more) { .card, .btn, .disc, .chip, .pick, .option, .seg, .field, .well, .check { border: 1px solid var(--s-ink-2); } }
+  @media (forced-colors: active) { .card, .btn, .disc, .chip, .pick, .option, .seg, .field, .well, .check { border: 1px solid ButtonText; } }
+}
+
+/* Leaflet brings its own sheet, outside any layer, so these stay outside too */
+.route-map .leaflet-container { background: var(--s-bg); font-family: var(--font-sans); }
+.route-map .leaflet-tooltip { padding: 5px 12px; border: 0; border-radius: 999px; background: var(--s-face); color: var(--s-ink); font-size: 13px; font-weight: 600; box-shadow: 0 3px 10px rgb(0 0 0 / .28); }
+.route-map .leaflet-tooltip-top::before { border-top-color: var(--s-face); }
+.route-map .leaflet-tooltip-bottom::before { border-bottom-color: var(--s-face); }
+.route-map .leaflet-bar { margin: 16px 0 0 16px; border: 0; border-radius: 999px; background: var(--s-bg); box-shadow: 0 3px 10px rgb(0 0 0 / .28); overflow: hidden; }
+.route-map .leaflet-bar a { width: 38px; height: 38px; line-height: 38px; border: 0; background: none; color: var(--s-ink); font-family: inherit; }
+.route-map .leaflet-container .leaflet-control-attribution { font-size: 13px; padding: 3px 12px 4px; border-radius: 12px 0 0 0; background: var(--s-bg); color: var(--s-ink-2); }
+.route-map .leaflet-container .leaflet-control-attribution a { display: inline-block; padding: 4px 0; color: var(--s-accent-ink); }
+/* the map pictures are always light: turn them for the dark theme */
+[data-theme=dark] .route-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }

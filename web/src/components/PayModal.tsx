@@ -38,24 +38,23 @@ export function PayModal({ title = 'Pay your share', amount, saved, allowCash = 
 
   return (
     <Modal title={phase === 'paid' ? 'Payment successful' : title} onClose={onClose}>
-      <p className="text-sm bg-[#FFF1D9] text-[#855000] rounded-xl px-3 py-2 font-bold" data-testid="demo-note">{DEMO_PAYMENT_NOTE}</p>
-      <p className="mt-4 text-3xl font-extrabold tabular-nums">{rupees(amount)}</p>
+      <p className="note" data-testid="demo-note">{DEMO_PAYMENT_NOTE}</p>
+      <p className="mt-6 text-4xl font-bold tracking-tight tabular-nums">{rupees(amount)}</p>
 
       {phase === 'paid' && <div className="mt-4">
-        <p className="text-[#125F43] font-bold">Paid. Reference <span className="tabular-nums">{ref}</span></p>
-        <div className="mt-5"><Button onClick={onClose}>Done</Button></div></div>}
+        <p className="text-ok font-semibold">Paid. Reference <span className="tabular-nums">{ref}</span></p>
+        <div className="mt-7"><Button onClick={onClose}>Done</Button></div></div>}
 
-      {phase === 'failed' && <div className="mt-4 space-y-4">
+      {phase === 'failed' && <div className="mt-6 space-y-7">
         <ErrorNote message={`The payment failed. ${failNote} Nothing was charged.`} />
-        <div className="flex gap-3"><Button onClick={() => setPhase('choose')}>Retry</Button><Button variant="secondary" onClick={onClose}>Close</Button></div></div>}
+        <div className="flex flex-wrap gap-4"><Button onClick={() => setPhase('choose')}>Retry</Button><Button variant="secondary" onClick={onClose}>Close</Button></div></div>}
 
       {phase === 'choose' && <>
-        <div role="tablist" aria-label="Payment method" className="mt-4 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Payment method" className="mt-6 flex flex-wrap gap-3">
           {tabs.map(t => { const I = t.icon; return (
-            <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
-              className={`inline-flex items-center gap-1.5 px-3.5 min-h-11 rounded-full text-sm font-bold border cursor-pointer ${tab === t.key ? 'bg-[#C40054] text-white border-[#C40054]' : 'bg-white border-[#F0D7E2] text-[#576177]'}`}><I className="size-4" aria-hidden />{t.label}</button>); })}
+            <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className="pick px-4"><I className="size-4" aria-hidden />{t.label}</button>); })}
         </div>
-        <div className="mt-4 rounded-2xl bg-[#FFF9FC] border border-[#F0D7E2] p-4 text-sm text-[#576177] min-h-24">
+        <div className="well mt-6 px-6 py-5 text-sm text-body min-h-24">
           {tab === 'upi' && <p>Pretend to approve this payment in your UPI app. You do not enter a PIN here.</p>}
           {tab === 'qr' && <p>Pretend to scan a QR code with any UPI app. No real code is shown in this demo.</p>}
           {tab === 'card' && <p>Pretend to pay with a card. No card number, expiry or CVV is asked for here.</p>}
@@ -63,8 +62,8 @@ export function PayModal({ title = 'Pay your share', amount, saved, allowCash = 
           {tab === 'cash' && <p>Choose this if you handed the host cash, outside the app. The host then passes it on to the restaurant in the app.</p>}
           {mine.length > 0 && tab !== 'cash' && tab !== 'qr' && <p className="mt-2">Saved: {mine.map(m => m.display_label).join(', ')}</p>}
         </div>
-        {error && <div className="mt-4"><ErrorNote message={error} /></div>}
-        <div className="mt-5 flex flex-wrap gap-3">
+        {error && <div className="mt-6"><ErrorNote message={error} /></div>}
+        <div className="mt-8 flex flex-wrap gap-4">
           <Button busy={busy} onClick={succeed}>Simulate success</Button>
           <Button variant="danger" disabled={busy} onClick={() => setPhase('failed')}>Simulate failure</Button>
         </div>

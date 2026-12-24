@@ -23,7 +23,7 @@ export function RouteMap({ from, to, progress, fromLabel, toLabel }: { from: Poi
     L.polyline([[from.lat, from.lng], [to.lat, to.lng]], { color: '#C40054', weight: 4, dashArray: '8 8', opacity: 0.7 }).addTo(m);
     L.circleMarker([from.lat, from.lng], { radius: 10, color: '#fff', weight: 3, fillColor: '#C40054', fillOpacity: 1 }).addTo(m).bindTooltip(fromLabel, { permanent: true, direction: 'top', offset: [0, -10] });
     L.circleMarker([to.lat, to.lng], { radius: 10, color: '#fff', weight: 3, fillColor: '#16845A', fillOpacity: 1 }).addTo(m).bindTooltip(toLabel, { permanent: true, direction: 'top', offset: [0, -10] });
-    captain.current = L.circleMarker([from.lat, from.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#111D35', fillOpacity: 1 }).addTo(m).bindTooltip('Rapido Captain', { direction: 'bottom' });
+    captain.current = L.circleMarker([from.lat, from.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#29282a', fillOpacity: 1 }).addTo(m).bindTooltip('Rapido Captain', { direction: 'bottom' });
     const bounds = L.latLngBounds([[from.lat, from.lng], [to.lat, to.lng]]);
     const fit = () => { m.invalidateSize(); m.fitBounds(bounds, { padding: [48, 48], maxZoom: 15 }); };
     fit();
@@ -41,5 +41,5 @@ export function RouteMap({ from, to, progress, fromLabel, toLabel }: { from: Poi
     captain.current?.setLatLng([from.lat + (to.lat - from.lat) * p, from.lng + (to.lng - from.lng) * p]);
   }, [progress, from.lat, from.lng, to.lat, to.lng]);
 
-  return <div ref={box} role="img" aria-label={`Map from ${fromLabel} to ${toLabel}`} className="w-full h-64 sm:h-80 rounded-2xl border border-[#F0D7E2] overflow-hidden z-0" />;
+  return <div className="route-map window"><div ref={box} role="img" aria-label={`Map from ${fromLabel} to ${toLabel}`} className="w-full h-72 sm:h-96 z-0" /></div>;
 }

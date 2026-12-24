@@ -34,16 +34,16 @@ export function StartGroupScreen({ rid }: { rid?: string }) {
   const restaurant = rests.data?.find(r => r.id === restaurantId);
 
   if (result) return (
-    <div className="max-w-2xl mx-auto space-y-5">
+    <div className="max-w-2xl mx-auto">
       <Card>
-        <h1 className="text-3xl font-extrabold">{result.existing ? 'You already have an open group order here' : 'Your group order is open'}</h1>
-        <p className="text-[#576177] mt-2">
+        <h1 className="text-3xl sm:text-4xl">{result.existing ? 'You already have an open group order here' : 'Your group order is open'}</h1>
+        <p className="text-body mt-4">
           {result.existing
             ? `We opened your existing order at ${restaurant?.name ?? 'this restaurant'} instead of making a second one. It uses the rule: ${splitRuleName(result.split_rule)}.`
             : `Share the code, the link or the QR code. Everyone who joins adds their own dishes. Split rule: ${splitRuleName(result.split_rule)}.`}
         </p>
-        <div className="mt-6"><SharePanel code={result.share_code} restaurant={restaurant?.name} /></div>
-        <div className="mt-6"><a href={hrefFor({ name: 'cart', gid: result.id })} className="inline-flex min-h-12 px-6 items-center rounded-full bg-[#C40054] text-white font-bold no-underline hover:bg-[#A80047]">Open the shared cart</a></div>
+        <div className="mt-8"><SharePanel code={result.share_code} restaurant={restaurant?.name} /></div>
+        <div className="mt-8"><a href={hrefFor({ name: 'cart', gid: result.id })} className="btn btn-main">Open the shared cart</a></div>
       </Card>
     </div>
   );
@@ -61,9 +61,9 @@ export function StartGroupScreen({ rid }: { rid?: string }) {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-extrabold mb-1">Start a group order</h1>
-      <p className="text-[#576177] mb-6">You are the host. You lock the order, place it and can cancel it.</p>
-      <Card className="space-y-5">
+      <h1 className="text-3xl sm:text-4xl">Start a group order</h1>
+      <p className="text-body mt-3 mb-8">You are the host. You lock the order, place it and can cancel it.</p>
+      <Card className="space-y-8">
         <Field label="Restaurant">
           <select value={restaurantId} onChange={e => setRestaurantId(e.target.value)} className={inputCls}>
             <option value="">Choose a restaurant</option>
@@ -75,28 +75,27 @@ export function StartGroupScreen({ rid }: { rid?: string }) {
           {addrs.data?.length
             ? <select value={addressId} onChange={e => setAddressId(e.target.value)} className={inputCls}>
                 {addrs.data.map(a => <option key={a.id} value={a.id}>{labelName(a.label, a.label_name)} · {a.line1}, {a.area}</option>)}</select>
-            : <p className="text-sm bg-[#FFF1D9] text-[#855000] rounded-2xl p-4">You have no saved address yet. <a href={hrefFor({ name: 'profile' })} className="font-bold">Add an address in your profile</a>, then come back.</p>}
+            : <p className="note"><span>You have no saved address yet. <a href={hrefFor({ name: 'profile' })} className="link font-semibold">Add an address in your profile</a>, then come back.</span></p>}
         </Field>
 
         <fieldset>
-          <legend className="text-sm font-bold mb-1.5">Cut-off time</legend>
-          <div className="flex flex-wrap gap-2">
+          <legend className="text-sm font-semibold text-body mb-3 pl-1">Cut-off time</legend>
+          <div className="seg sm:w-fit">
             {([['15', '15 minutes'], ['30', '30 minutes'], ['custom', 'Custom']] as const).map(([v, l]) => (
-              <button key={v} type="button" onClick={() => setCut(v)} aria-pressed={cut === v}
-                className={`px-5 min-h-11 rounded-full font-bold text-sm border cursor-pointer ${cut === v ? 'bg-[#C40054] text-white border-[#C40054]' : 'bg-white border-[#F0D7E2] text-[#576177]'}`}>{l}</button>))}
+              <button key={v} type="button" onClick={() => setCut(v)} aria-pressed={cut === v} className="flex-1 px-2 sm:px-6">{l}</button>))}
           </div>
-          {cut === 'custom' && <input type="datetime-local" aria-label="Custom cut-off time" value={custom} min={toLocalInput(new Date())} onChange={e => setCustom(e.target.value)} className={`${inputCls} mt-3`} />}
-          <p className="text-xs text-[#576177] mt-2">Friends can join and add dishes until this time, or until you lock the cart.</p>
+          {cut === 'custom' && <input type="datetime-local" aria-label="Custom cut-off time" value={custom} min={toLocalInput(new Date())} onChange={e => setCustom(e.target.value)} className={`${inputCls} mt-4`} />}
+          <p className="text-xs text-quiet mt-3 pl-1">Friends can join and add dishes until this time, or until you lock the cart.</p>
         </fieldset>
 
         <fieldset>
-          <legend className="text-sm font-bold mb-1.5">How should the bill be split?</legend>
-          <div className="space-y-3">
+          <legend className="text-sm font-semibold text-body mb-3 pl-1">How should the bill be split?</legend>
+          <div className="space-y-5">
             {RULES.map(r => (
-              <label key={r.value} className={`flex gap-3 p-4 rounded-2xl border-[1.5px] cursor-pointer ${rule === r.value ? 'border-[#C40054] bg-[#FFF1F6]' : 'border-[#F0D7E2]'}`}>
-                <input type="radio" name="rule" checked={rule === r.value} onChange={() => setRule(r.value)} className="mt-1 size-5 accent-[#C40054]" />
-                <span><span className="font-extrabold block">{splitRuleName(r.value)}{r.value === 'itemised' && <span className="ml-2 text-xs font-bold text-[#C40054]">Default</span>}</span>
-                  <span className="text-sm text-[#576177]">{r.desc}</span></span>
+              <label key={r.value} className="option">
+                <input type="radio" name="rule" checked={rule === r.value} onChange={() => setRule(r.value)} className="check" />
+                <span><span className="font-bold block">{splitRuleName(r.value)}{r.value === 'itemised' && <span className="ml-2 text-xs font-semibold text-brand-ink">Default</span>}</span>
+                  <span className="block text-sm text-body mt-1">{r.desc}</span></span>
               </label>))}
           </div>
         </fieldset>

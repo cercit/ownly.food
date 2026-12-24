@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react';
 import { groupActivity } from '../api/ownly-api.ts';
 import { dateTime } from '../lib/format.ts';
 import { hrefFor } from '../lib/router.ts';
@@ -43,14 +44,14 @@ export function ActivityScreen({ gid }: { gid: string }) {
   const rows = (data ?? []).map(a => ({ a, text: describe(a) })).filter((r, i, all) => r.text !== null && !(r.text === SHARES && all.slice(0, i).some(p => p.text === SHARES)));
   return (
     <div className="max-w-2xl mx-auto">
-      <a href={hrefFor({ name: 'cart', gid })} className="text-sm font-bold text-[#C40054]">Back to the group order</a>
-      <h1 className="text-3xl font-extrabold mt-2 mb-1">Group activity</h1>
-      <p className="text-[#576177] mb-5">Everything that happened in this group order, oldest first. Only members can see it.</p>
+      <a href={hrefFor({ name: 'cart', gid })} className="group inline-flex items-center gap-3 text-sm font-semibold text-body no-underline hover:text-brand-ink"><span className="disc"><ArrowLeft className="size-5" aria-hidden /></span>Back to the group order</a>
+      <h1 className="text-3xl sm:text-4xl mt-7">Group activity</h1>
+      <p className="text-body mt-3 mb-8">Everything that happened in this group order, oldest first. Only members can see it.</p>
       {rows.length === 0 ? <Empty title="Nothing recorded yet" /> : (
-        <Card><ol className="divide-y divide-[#F5E6ED]">
+        <Card><ol className="rows">
           {rows.map(({ a, text }, i) => (
-            <li key={i} className="py-3 flex gap-3 justify-between"><span>{text === SHARES ? text : <><strong>{a.is_me ? 'You' : a.who}</strong> {text}</>}</span>
-              <time dateTime={a.at} className="text-xs text-[#576177] shrink-0 tabular-nums">{dateTime(a.at)}</time></li>))}
+            <li key={i} className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row gap-x-6 gap-y-0.5 justify-between"><span>{text === SHARES ? text : <><strong>{a.is_me ? 'You' : a.who}</strong> {text}</>}</span>
+              <time dateTime={a.at} className="text-sm text-quiet shrink-0 tabular-nums">{dateTime(a.at)}</time></li>))}
         </ol></Card>)}
     </div>
   );

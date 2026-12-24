@@ -50,9 +50,9 @@ export function SignInScreen({ next }: { next?: string }) {
   if (user && !showName) {
     return (
       <Card className="max-w-md mx-auto text-center">
-        <h1 className="text-2xl font-extrabold">You are signed in</h1>
-        <p className="text-[#576177] mt-2">{profile?.full_name} · {user.email}</p>
-        <div className="mt-5 flex flex-col gap-3">
+        <h1 className="text-3xl">You are signed in</h1>
+        <p className="text-body mt-3">{profile?.full_name} · {user.email}</p>
+        <div className="mt-7 flex flex-col gap-4">
           <Button onClick={done}>Continue</Button>
           <Button variant="secondary" onClick={async () => { await signOut(); }}>Sign out</Button>
         </div>
@@ -62,29 +62,29 @@ export function SignInScreen({ next }: { next?: string }) {
 
   return (
     <Card className="max-w-md mx-auto">
-      <h1 className="text-2xl sm:text-3xl font-extrabold">{showName ? 'Your name and mobile' : 'Sign in to Ownly Together'}</h1>
+      <h1 className="text-3xl">{showName ? 'Your name and mobile' : 'Sign in to Ownly Together'}</h1>
       {step === 'email' && !showName && <>
-        <p className="text-[#576177] mt-2">Enter your email. We send you a 6-digit code. No password, and new people sign up the same way.</p>
-        <form onSubmit={send} className="mt-5 space-y-4" noValidate>
+        <p className="text-body mt-3">Enter your email. We send you a 6-digit code. No password, and new people sign up the same way.</p>
+        <form onSubmit={send} className="mt-7 space-y-6" noValidate>
           <Field label="Email"><input type="email" inputMode="email" autoComplete="email" autoFocus value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} /></Field>
           {error && <ErrorNote message={error} />}
           <Button type="submit" busy={busy} className="w-full">Send me a code</Button>
         </form></>}
       {step === 'code' && <>
-        <p className="text-[#576177] mt-2">{sentNote} It may take a minute. Check spam too.</p>
-        <form onSubmit={verify} className="mt-5 space-y-4" noValidate>
+        <p className="text-body mt-3">{sentNote} It may take a minute. Check spam too.</p>
+        <form onSubmit={verify} className="mt-7 space-y-6" noValidate>
           <Field label="6-digit code"><input inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))}
-            placeholder="123456" className={`${inputCls} text-2xl tracking-[0.4em] text-center tabular-nums`} /></Field>
+            placeholder="123456" className={`${inputCls} text-2xl font-semibold tracking-[0.3em] text-center tabular-nums`} /></Field>
           {error && <ErrorNote message={error} />}
           <Button type="submit" busy={busy} className="w-full">Verify and continue</Button>
-          <div className="flex justify-between text-sm font-bold">
-            <button type="button" onClick={() => { setStep('email'); setError(null); }} className="text-[#C40054] cursor-pointer">Use a different email</button>
-            <button type="button" onClick={() => send()} className="text-[#C40054] cursor-pointer">Send a new code</button>
+          <div className="flex justify-between gap-4 text-sm font-semibold">
+            <button type="button" onClick={() => { setStep('email'); setError(null); }} className="link min-h-11 cursor-pointer">Use a different email</button>
+            <button type="button" onClick={() => send()} className="link min-h-11 cursor-pointer">Send a new code</button>
           </div>
         </form></>}
       {showName && <>
-        <p className="text-[#576177] mt-2">Your group sees your name next to your dishes. Your mobile number is not shown to anyone.</p>
-        <form onSubmit={saveName} className="mt-5 space-y-4" noValidate>
+        <p className="text-body mt-3">Your group sees your name next to your dishes. Your mobile number is not shown to anyone.</p>
+        <form onSubmit={saveName} className="mt-7 space-y-6" noValidate>
           <Field label="Your name"><input autoComplete="name" autoFocus value={name} onChange={e => setName(e.target.value)} className={inputCls} /></Field>
           <Field label="Mobile number" hint="10 digits, for example 98765 43210"><input type="tel" inputMode="tel" autoComplete="tel-national" value={phone} onChange={e => setPhone(e.target.value)} placeholder="98765 43210" className={`${inputCls} tabular-nums`} /></Field>
           {error && <ErrorNote message={error} />}
