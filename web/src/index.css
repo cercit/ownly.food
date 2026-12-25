@@ -21,6 +21,7 @@
   --s-warn: #f0c05a;
   --who-1: #ff8ab3; --who-2: #b79bff; --who-3: #ffb27a; --who-4: #8fb4ff; --who-5: #7ccf9c;
 }
+:root[data-look=neon][data-theme=dark] { --s-act-ink: #fff; }  /* neon has dark words on green, this button stays pink */
 
 @theme inline {
   --font-sans: 'DM Sans', Arial, sans-serif;
